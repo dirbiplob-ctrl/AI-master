@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biplob's AI Weekend Bootcamp</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09090f;
+    --surface: #111118;
+    --surface2: #16161f;
+    --border: #22222e;
+    --border2: #2c2c3e;
+    --text: #e8e8f4;
+    --muted: #6b6b8a;
+    --muted2: #9090b0;
+    --accent1: #7c5cfc;
+    --accent2: #3ecfcf;
+    --accent3: #fc5c7d;
+    --accent4: #f8b84e;
+    --accent5: #5cfc8d;
+    --day1: #7c5cfc;
+    --day2: #3ecfcf;
+    --done-bg: #0d1f0d;
+    --done-border: #1a4a1a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #0d0a1a 0%, #090f18 50%, #0a150f 100%);
+    border-bottom: 1px solid var(--border2);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, #7c5cfc18, transparent),
+                radial-gradient(ellipse 40% 30% at 80% 80%, #3ecfcf10, transparent);
+  }
+  .hero-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, #c0b0ff 50%, #7c5cfc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .hero p {
+    color: var(--muted2);
+    font-size: 0.95rem;
+    max-width: 500px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+    position: relative;
+  }
+
+  /* ─── OVERALL PROGRESS ─── */
+  .overall-progress {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff08;
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 20px 24px;
+    position: relative;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .progress-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .progress-count {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent1);
+  }
+  .progress-bar-wrap {
+    background: #ffffff0a;
+    border-radius: 100px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .xp-display {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: right;
+  }
+  .xp-display span { color: var(--accent4); font-weight: 600; }
+
+  /* ─── LAYOUT ─── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ─── DAY HEADER ─── */
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    margin-top: 48px;
+  }
+  .day-header:first-of-type { margin-top: 0; }
+  .day-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1.5px solid;
+    flex-shrink: 0;
+  }
+  .day1-badge { color: var(--day1); border-color: var(--day1); background: #7c5cfc12; }
+  .day2-badge { color: var(--day2); border-color: var(--day2); background: #3ecfcf12; }
+  .day-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    flex: 1;
+  }
+  .day-hours {
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .day-divider { width: 100%; height: 1px; background: var(--border2); margin-bottom: 24px; }
+
+  /* ─── MODULE ─── */
+  .module {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .module:hover { border-color: var(--border2); }
+  .module.completed {
+    background: var(--done-bg);
+    border-color: var(--done-border);
+  }
+
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .module-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .module-info { flex: 1 }
+  .module-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .module-meta {
+    font-size: 0.75rem;
+    color: var(--muted);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .module-meta .dot { opacity: 0.3; }
+  .module-chevron {
+    color: var(--muted);
+    font-size: 0.8rem;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .module.open .module-chevron { transform: rotate(180deg); }
+
+  .module-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 0;
+  }
+  .module.open .module-body { display: block; }
+
+  /* ─── LESSONS ─── */
+  .lesson {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+    position: relative;
+  }
+  .lesson:last-child { border-bottom: none; }
+  .lesson:hover { background: #ffffff04; }
+  .lesson.done { background: #0d1f0d; }
+
+  .lesson-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border2);
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .lesson.done .lesson-check {
+    background: #22c55e;
+    border-color: #22c55e;
+  }
+  .lesson-check::after {
+    content: '';
+    display: none;
+    width: 6px;
+    height: 10px;
+    border: 2px solid white;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+  .lesson.done .lesson-check::after { display: block; }
+
+  .lesson-content { flex: 1 }
+  .lesson-title {
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+  .lesson.done .lesson-title {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .lesson-desc {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .lesson-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .lesson-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: opacity 0.15s, transform 0.15s;
+    border: 1px solid;
+  }
+  .lesson-link:hover { opacity: 0.8; transform: translateY(-1px); }
+  .link-yt { color: #ff6b6b; border-color: #ff3c3c30; background: #ff3c3c08; }
+  .link-free { color: var(--accent2); border-color: #3ecfcf30; background: #3ecfcf08; }
+  .link-tool { color: var(--accent4); border-color: #f8b84e30; background: #f8b84e08; }
+  .link-read { color: var(--muted2); border-color: var(--border2); background: #ffffff06; }
+
+  .lesson-type {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 4px;
+    float: right;
+    margin-left: 8px;
+    margin-top: 2px;
+  }
+  .type-video { background: #ff3c3c15; color: #ff6b6b; }
+  .type-practice { background: #3ecfcf15; color: var(--accent2); }
+  .type-read { background: #f8b84e15; color: var(--accent4); }
+
+  /* ─── MODULE DONE BUTTON ─── */
+  .module-done-wrap {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+  }
+  .mark-done-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .mark-done-btn.not-done {
+    background: var(--accent1);
+    color: white;
+  }
+  .mark-done-btn.not-done:hover { background: #6a4ae0; }
+  .mark-done-btn.is-done {
+    background: #22c55e20;
+    color: #22c55e;
+    border: 1px solid #22c55e40;
+  }
+
+  /* ─── BREAK CARD ─── */
+  .break-card {
+    background: #1a1a0f;
+    border: 1px dashed #f8b84e30;
+    border-radius: 12px;
+    padding: 12px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent4);
+    font-size: 0.82rem;
+  }
+  .break-card span { color: var(--muted); }
+
+  /* ─── CONFETTI TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 24px;
+    background: #22c55e;
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 12px 20px;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ─── COMPLETION BANNER ─── */
+  .completion-banner {
+    display: none;
+    background: linear-gradient(135deg, #0d1f0d, #0a1a2e);
+    border: 1px solid #22c55e50;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 48px;
+  }
+  .completion-banner.show { display: block; }
+  .completion-banner h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #22c55e;
+    margin-bottom: 8px;
+  }
+  .completion-banner p { color: var(--muted2); font-size: 0.9rem; line-height: 1.7; }
+
+  /* ─── DAY PROGRESS PILLS ─── */
+  .day-progress-pill {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .lesson { flex-direction: column; gap: 10px; }
+    .module-header { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Weekend Intensive · Saturday & Sunday</div>
+  <h1>Biplob's AI Bootcamp</h1>
+  <p>Two days. 5–8 hours each. Real videos, real tools, real skills. Check off each lesson as you go.</p>
+
+  <div class="overall-progress">
+    <div class="progress-header">
+      <span class="progress-label">Overall Progress</span>
+      <span class="progress-count" id="overall-count">0 / 0 done</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="overall-bar"></div>
+    </div>
+    <div class="xp-display">XP earned: <span id="xp-count">0</span> ⚡</div>
+  </div>
+</div>
+
+<div class="main" id="course-container">
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- DAY 1 -->
+  <!-- ════════════════════════════════════════ -->
+  <div class="day-header">
+    <span class="day-badge day1-badge">Day 1 — Saturday</span>
+    <span class="day-title">AI Foundations + Prompting + Design + Websites</span>
+    <span class="day-hours">~6–7 hrs</span>
+  </div>
+  <div class="day-divider"></div>
+
+  <!-- MODULE 1 -->
+  <div class="module" data-module="m1">
+    <div class="module-header" onclick="toggleModule('m1')">
+      <div class="module-icon" style="background:#7c5cfc20">🧠</div>
+      <div class="module-info">
+        <div class="module-title">Module 1 — How AI Actually Works (The Big Picture)</div>
+        <div class="module-meta"><span>~45 min</span><span class="dot">•</span><span>2 videos + 1 read</span><span class="dot">•</span><span>No prior knowledge needed</span></div>
+      </div>
+      <div class="module-chevron">▼</div>
+    </div>
+    <div class="module-body">
+
+      <div class="lesson" data-lesson="m1-l1">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">What is AI? (Plain English, No Jargon)</div>
+          <div class="lesson-desc">The best beginner-friendly explanation of how LLMs like Claude and ChatGPT actually work. Watch this first — everything else makes more sense after.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube — 3Blue1Brown (~24 min)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m1-l2">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">How ChatGPT & Claude Work — Visual Explainer</div>
+          <div class="lesson-desc">A fast 10-min video that shows you visually what's happening under the hood. Great follow-up to the first video.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=wjZofJX0v4M" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube — Fireship (~10 min)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m1-l3">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-read">Read</span>
+          <div class="lesson-title">The Landscape: Which AI Tools Are for What</div>
+          <div class="lesson-desc">A quick article that maps out Claude, ChatGPT, Gemini, Midjourney, etc. — so you know what tool to reach for and when.</div>
+          <div class="lesson-links">
+            <a href="https://www.theverge.com/23610427/chatbots-ai-explained-robots-chat-gpt-bard-bing" target="_blank" class="lesson-link link-read">📖 Read — The Verge AI Guide (~10 min)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-done-wrap">
+        <button class="mark-done-btn not-done" onclick="toggleModuleDone('m1')">Mark Module Complete ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div class="module" data-module="m2">
+    <div class="module-header" onclick="toggleModule('m2')">
+      <div class="module-icon" style="background:#fc5c7d20">✍️</div>
+      <div class="module-info">
+        <div class="module-title">Module 2 — Prompt Engineering (The Most Important Skill)</div>
+        <div class="module-meta"><span>~1.5 hrs</span><span class="dot">•</span><span>3 videos + practice</span><span class="dot">•</span><span>Hands-on</span></div>
+      </div>
+      <div class="module-chevron">▼</div>
+    </div>
+    <div class="module-body">
+
+      <div class="lesson" data-lesson="m2-l1">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Prompt Engineering Full Course — Andrew Ng & OpenAI</div>
+          <div class="lesson-desc">This is the gold standard free course on prompting. Short, practical, taught by the world's best AI educator. Do this properly — it will save you 100s of hours later.</div>
+          <div class="lesson-links">
+            <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" class="lesson-link link-free">🎓 Free Course — DeepLearning.AI (~1 hr)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m2-l2">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">How to Write Perfect Prompts — Practical Examples</div>
+          <div class="lesson-desc">Best YouTube video showing real before/after prompts. You'll immediately see the difference a good prompt makes.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=jC4v5AS4RIM" target="_blank" class="lesson-link link-yt">▶ Watch — Jeff Su (~14 min)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m2-l3">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-read">Read</span>
+          <div class="lesson-title">Anthropic's Official Prompt Engineering Guide</div>
+          <div class="lesson-desc">The actual guidelines from the people who built Claude. Short reference to bookmark forever.</div>
+          <div class="lesson-links">
+            <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" class="lesson-link link-free">📖 Read — Anthropic Docs (~15 min)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m2-l4">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-practice">Practice</span>
+          <div class="lesson-title">🔥 Practice: Write 5 Prompts for Ghaamchhaya</div>
+          <div class="lesson-desc">Open Claude.ai. Write prompts for: (1) Instagram captions for your clothing brand, (2) A product description for a Nepali-made jacket, (3) A business email to a supplier, (4) A marketing strategy idea, (5) A reply to a customer complaint. Use the techniques you just learned.</div>
+          <div class="lesson-links">
+            <a href="https://claude.ai" target="_blank" class="lesson-link link-tool">🤖 Open Claude.ai</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-done-wrap">
+        <button class="mark-done-btn not-done" onclick="toggleModuleDone('m2')">Mark Module Complete ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="break-card">☕ <strong>Break Time!</strong> <span>Take 15–20 minutes. Hydrate. Walk around. Your brain needs it.</span></div>
+
+  <!-- MODULE 3 -->
+  <div class="module" data-module="m3">
+    <div class="module-header" onclick="toggleModule('m3')">
+      <div class="module-icon" style="background:#f8b84e20">🎨</div>
+      <div class="module-info">
+        <div class="module-title">Module 3 — AI for Design (Create Stunning Visuals with Zero Skills)</div>
+        <div class="module-meta"><span>~1.5 hrs</span><span class="dot">•</span><span>3 videos + practice</span><span class="dot">•</span><span>Visual / Creative</span></div>
+      </div>
+      <div class="module-chevron">▼</div>
+    </div>
+    <div class="module-body">
+
+      <div class="lesson" data-lesson="m3-l1">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Canva AI Full Tutorial for Beginners 2024</div>
+          <div class="lesson-desc">Canva is the #1 tool for non-designers. This tutorial shows all the AI features: Magic Design, text-to-image, background remover, and more. Use the free plan — it's enough.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=X0Hxb8kj33M" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~22 min)</a>
+            <a href="https://www.canva.com" target="_blank" class="lesson-link link-tool">🎨 Open Canva</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m3-l2">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">AI Image Generation — How to Get What You Actually Want</div>
+          <div class="lesson-desc">Learn how to write image prompts for tools like Adobe Firefly (free with account) and DALL·E. Getting the right image is a skill — this teaches it.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=R_0uKS7jFfM" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube — Matt Wolfe (~18 min)</a>
+            <a href="https://firefly.adobe.com" target="_blank" class="lesson-link link-tool">✨ Try Adobe Firefly (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m3-l3">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Logo & Brand Kit Creation with AI (No Design Experience)</div>
+          <div class="lesson-desc">Watch how to create a full brand identity using free AI tools. Perfect for Ghaamchhaya if you want to refresh the visual brand.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=2YQ9oBMGqgI" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~15 min)</a>
+            <a href="https://looka.com" target="_blank" class="lesson-link link-tool">🔤 Try Looka (Free logos)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m3-l4">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-practice">Practice</span>
+          <div class="lesson-title">🔥 Practice: Design 3 Real Pieces for Ghaamchhaya</div>
+          <div class="lesson-desc">Using Canva AI, create: (1) An Instagram post for a new product launch, (2) A Facebook cover banner for the brand, (3) A product mockup or promotional graphic. Take your time and use the AI features — Magic Design, text-to-image, etc.</div>
+          <div class="lesson-links">
+            <a href="https://www.canva.com" target="_blank" class="lesson-link link-tool">🎨 Open Canva</a>
+            <a href="https://firefly.adobe.com" target="_blank" class="lesson-link link-tool">✨ Adobe Firefly</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-done-wrap">
+        <button class="mark-done-btn not-done" onclick="toggleModuleDone('m3')">Mark Module Complete ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="break-card">🍜 <strong>Lunch Break!</strong> <span>Take 45–60 minutes. Eat properly. Rest your eyes. Come back fresh.</span></div>
+
+  <!-- MODULE 4 -->
+  <div class="module" data-module="m4">
+    <div class="module-header" onclick="toggleModule('m4')">
+      <div class="module-icon" style="background:#3ecfcf20">🌐</div>
+      <div class="module-info">
+        <div class="module-title">Module 4 — Build a Website with AI (Zero Code Required)</div>
+        <div class="module-meta"><span>~2 hrs</span><span class="dot">•</span><span>3 videos + practice</span><span class="dot">•</span><span>You will launch a real site today</span></div>
+      </div>
+      <div class="module-chevron">▼</div>
+    </div>
+    <div class="module-body">
+
+      <div class="lesson" data-lesson="m4-l1">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Build a Website in 10 Minutes Using AI (Framer AI)</div>
+          <div class="lesson-desc">Framer AI lets you describe a website in plain English and it builds the whole thing. This video walks through the entire process from zero to published.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=dPO3VNJ3llo" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~12 min)</a>
+            <a href="https://www.framer.com" target="_blank" class="lesson-link link-tool">🌐 Open Framer (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m4-l2">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Wix AI Website Builder — Full Walkthrough 2024</div>
+          <div class="lesson-desc">Wix ADI (Artificial Design Intelligence) asks you questions and builds a complete website. Good alternative if Framer feels complex. Free plan available.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=MtTdlXFi-bA" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~18 min)</a>
+            <a href="https://www.wix.com/website/templates" target="_blank" class="lesson-link link-tool">🌐 Open Wix (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m4-l3">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">How to Use Claude to Write ALL Your Website Copy</div>
+          <div class="lesson-desc">The website builder makes the structure — but Claude writes everything on it (hero text, product descriptions, about page, FAQs). This video shows the exact workflow.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=A2A3FQPsvFc" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~15 min)</a>
+            <a href="https://claude.ai" target="_blank" class="lesson-link link-tool">🤖 Open Claude.ai</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m4-l4">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-practice">Practice</span>
+          <div class="lesson-title">🔥 Practice: Build Ghaamchhaya's Landing Page</div>
+          <div class="lesson-desc">Using Framer AI or Wix: (1) Type "clothing brand from Nepal, locally made apparel, eco-friendly" and let AI build the site. (2) Use Claude to write the About Us section, hero tagline, and 3 product descriptions. (3) Add the designs you made in Module 3. Publish it! (Free subdomain is fine.)</div>
+          <div class="lesson-links">
+            <a href="https://www.framer.com" target="_blank" class="lesson-link link-tool">🌐 Framer</a>
+            <a href="https://www.wix.com" target="_blank" class="lesson-link link-tool">🌐 Wix</a>
+            <a href="https://claude.ai" target="_blank" class="lesson-link link-tool">🤖 Claude</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-done-wrap">
+        <button class="mark-done-btn not-done" onclick="toggleModuleDone('m4')">Mark Module Complete ✓</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════ -->
+  <!-- DAY 2 -->
+  <!-- ════════════════════════════════════════ -->
+  <div class="day-header" style="margin-top:56px">
+    <span class="day-badge day2-badge">Day 2 — Sunday</span>
+    <span class="day-title">Automation + AI Agents + App Building + Your System</span>
+    <span class="day-hours">~6–7 hrs</span>
+  </div>
+  <div class="day-divider"></div>
+
+  <!-- MODULE 5 -->
+  <div class="module" data-module="m5">
+    <div class="module-header" onclick="toggleModule('m5')">
+      <div class="module-icon" style="background:#5cfc8d20">⚡</div>
+      <div class="module-info">
+        <div class="module-title">Module 5 — No-Code Automation (Make AI Do Your Repetitive Work)</div>
+        <div class="module-meta"><span>~2 hrs</span><span class="dot">•</span><span>4 videos + practice</span><span class="dot">•</span><span>Huge time saver</span></div>
+      </div>
+      <div class="module-chevron">▼</div>
+    </div>
+    <div class="module-body">
+
+      <div class="lesson" data-lesson="m5-l1">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">What Is Automation? (Zapier Explained for Beginners)</div>
+          <div class="lesson-desc">Before you build automations, you need to understand what "triggers" and "actions" are. This 10-min video makes it crystal clear with real examples.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=CIxFBJ0IJHQ" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube — Zapier (~10 min)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m5-l2">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Zapier Full Beginner Tutorial — Build Your First Automation</div>
+          <div class="lesson-desc">The most watched Zapier tutorial for beginners. You'll build a real automation live: when a form is submitted → email is sent → Slack notified. Free Zapier plan works.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=nA4MHjkb22M" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~28 min)</a>
+            <a href="https://zapier.com" target="_blank" class="lesson-link link-tool">⚡ Open Zapier (Free tier)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m5-l3">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Make.com (Formerly Integromat) — Better Free Tier than Zapier</div>
+          <div class="lesson-desc">Make.com is more powerful and has a more generous free plan than Zapier. This tutorial walks you through building multi-step workflows visually.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=CtPDGCpJgQI" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~22 min)</a>
+            <a href="https://make.com" target="_blank" class="lesson-link link-tool">🔧 Open Make.com (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m5-l4">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-practice">Practice</span>
+          <div class="lesson-title">🔥 Practice: Build 2 Real Automations</div>
+          <div class="lesson-desc">Build these two in Zapier or Make.com: (1) "When I get a new Gmail email with the word 'order' → save it to a Google Sheet." (2) "Every Monday at 9am → Claude generates a marketing tip → sends it to my email." These are actually useful forever.</div>
+          <div class="lesson-links">
+            <a href="https://zapier.com" target="_blank" class="lesson-link link-tool">⚡ Zapier</a>
+            <a href="https://make.com" target="_blank" class="lesson-link link-tool">🔧 Make.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-done-wrap">
+        <button class="mark-done-btn not-done" onclick="toggleModuleDone('m5')">Mark Module Complete ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="break-card">☕ <strong>Break Time!</strong> <span>15–20 minutes. Stretch. These automation concepts take a moment to click — give your brain a rest.</span></div>
+
+  <!-- MODULE 6 -->
+  <div class="module" data-module="m6">
+    <div class="module-header" onclick="toggleModule('m6')">
+      <div class="module-icon" style="background:#7c5cfc20">🤖</div>
+      <div class="module-info">
+        <div class="module-title">Module 6 — AI Agents & Claude Cowork (Automate Entire Tasks)</div>
+        <div class="module-meta"><span>~1.5 hrs</span><span class="dot">•</span><span>3 videos + practice</span><span class="dot">•</span><span>Advanced but doable</span></div>
+      </div>
+      <div class="module-chevron">▼</div>
+    </div>
+    <div class="module-body">
+
+      <div class="lesson" data-lesson="m6-l1">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">What Are AI Agents? (The Future of Work Explained)</div>
+          <div class="lesson-desc">Understand the difference between a chatbot (answers questions) and an AI agent (takes actions on your behalf). This concept is the most important one for the next 5 years.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=sal78ACtGTc" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube — IBM Tech (~8 min)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m6-l2">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Claude Projects — How to Set Up a Personal AI Assistant</div>
+          <div class="lesson-desc">Claude Projects lets Claude remember your business context, your writing style, and your goals across all conversations. This is your power-user setup.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=4RwAuDJV9sE" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~12 min)</a>
+            <a href="https://claude.ai" target="_blank" class="lesson-link link-tool">🤖 Set up Claude Projects</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m6-l3">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">n8n — Free & Open Source Automation + AI Agents</div>
+          <div class="lesson-desc">n8n is like Make.com but you can also add AI "thinking" steps inside your workflows. This is how you build real AI agents. Free self-hosted or free cloud tier.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=1MwSoB0gnM4" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube — n8n (~20 min)</a>
+            <a href="https://n8n.io" target="_blank" class="lesson-link link-tool">🔧 Try n8n (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m6-l4">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-practice">Practice</span>
+          <div class="lesson-title">🔥 Practice: Set Up Claude Projects for Your Life</div>
+          <div class="lesson-desc">In Claude.ai, create 3 Projects: (1) "Ghaamchhaya Brand" — paste in your brand description, target customers, tone of voice. (2) "University — Texas Wesleyan" — paste your degree info, courses, goals. (3) "Personal Assistant" — your preferences, routines, goals. Now Claude will always have this context.</div>
+          <div class="lesson-links">
+            <a href="https://claude.ai" target="_blank" class="lesson-link link-tool">🤖 Open Claude.ai → Projects</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-done-wrap">
+        <button class="mark-done-btn not-done" onclick="toggleModuleDone('m6')">Mark Module Complete ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="break-card">🍜 <strong>Lunch Break!</strong> <span>Take 45–60 minutes. You're doing amazing. The last two modules are the most exciting ones.</span></div>
+
+  <!-- MODULE 7 -->
+  <div class="module" data-module="m7">
+    <div class="module-header" onclick="toggleModule('m7')">
+      <div class="module-icon" style="background:#fc5c7d20">📱</div>
+      <div class="module-info">
+        <div class="module-title">Module 7 — Build Real Apps with AI (Vibe Coding)</div>
+        <div class="module-meta"><span>~2 hrs</span><span class="dot">•</span><span>3 videos + practice</span><span class="dot">•</span><span>You'll build a working app today</span></div>
+      </div>
+      <div class="module-chevron">▼</div>
+    </div>
+    <div class="module-body">
+
+      <div class="lesson" data-lesson="m7-l1">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Build a Full App with No Code Using Bolt.new</div>
+          <div class="lesson-desc">Bolt.new is currently the best free tool for building apps by just describing them. This tutorial builds a real app from scratch — zero coding. Watch before you try it.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=bztB8lDgzCY" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~20 min)</a>
+            <a href="https://bolt.new" target="_blank" class="lesson-link link-tool">⚡ Open Bolt.new (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m7-l2">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">Cursor AI — Build Apps by Talking to Your Code Editor</div>
+          <div class="lesson-desc">Cursor is a code editor where you just describe what you want and AI writes the code. Even with zero coding knowledge, you can make meaningful changes to apps. Free tier available.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=gqUQbjsYZLQ" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~18 min)</a>
+            <a href="https://cursor.sh" target="_blank" class="lesson-link link-tool">💻 Download Cursor (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m7-l3">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">v0.dev by Vercel — AI That Builds Beautiful UI Instantly</div>
+          <div class="lesson-desc">v0.dev generates gorgeous web interfaces from text. Type "e-commerce product page for a clothing brand" and get production-ready code. Free to use.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=MUzCVXAlzEk" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube (~12 min)</a>
+            <a href="https://v0.dev" target="_blank" class="lesson-link link-tool">🎨 Open v0.dev (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m7-l4">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-practice">Practice</span>
+          <div class="lesson-title">🔥 Practice: Build a Simple App for Ghaamchhaya</div>
+          <div class="lesson-desc">Go to Bolt.new and type: "Build a simple inventory tracker for a small clothing brand. It should let me add products with name, quantity, price, and category. Show a table of all products and total value." Watch it build. Then ask it to make changes. This is real app development with AI.</div>
+          <div class="lesson-links">
+            <a href="https://bolt.new" target="_blank" class="lesson-link link-tool">⚡ Bolt.new</a>
+            <a href="https://v0.dev" target="_blank" class="lesson-link link-tool">🎨 v0.dev</a>
+            <a href="https://claude.ai" target="_blank" class="lesson-link link-tool">🤖 Claude (for help)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-done-wrap">
+        <button class="mark-done-btn not-done" onclick="toggleModuleDone('m7')">Mark Module Complete ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 8 -->
+  <div class="module" data-module="m8">
+    <div class="module-header" onclick="toggleModule('m8')">
+      <div class="module-icon" style="background:#3ecfcf20">🚀</div>
+      <div class="module-info">
+        <div class="module-title">Module 8 — Build Your Personal AI System (Tie Everything Together)</div>
+        <div class="module-meta"><span>~1 hr</span><span class="dot">•</span><span>1 video + setup practice</span><span class="dot">•</span><span>Your lifelong AI setup</span></div>
+      </div>
+      <div class="module-chevron">▼</div>
+    </div>
+    <div class="module-body">
+
+      <div class="lesson" data-lesson="m8-l1">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-video">Video</span>
+          <div class="lesson-title">How to Build Your Personal AI Second Brain in 2024</div>
+          <div class="lesson-desc">This video shows how to connect Claude, Notion AI, and automation tools into a personal productivity system. The concept applies to university, Ghaamchhaya, and personal life.</div>
+          <div class="lesson-links">
+            <a href="https://www.youtube.com/watch?v=FgYFQKNwvn8" target="_blank" class="lesson-link link-yt">▶ Watch on YouTube — Ali Abdaal style (~20 min)</a>
+            <a href="https://www.notion.so" target="_blank" class="lesson-link link-tool">📝 Set up Notion (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m8-l2">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-read">Read</span>
+          <div class="lesson-title">Stay Updated: The Best Free AI Newsletters to Follow</div>
+          <div class="lesson-desc">Sign up for at least one of these: "The Rundown AI" (daily, 5 min), "TLDR AI" (weekly digest), "Superhuman AI" (practical tips). AI moves fast — you need a feed.</div>
+          <div class="lesson-links">
+            <a href="https://www.therundown.ai" target="_blank" class="lesson-link link-free">📧 The Rundown AI (Free)</a>
+            <a href="https://tldr.tech/ai" target="_blank" class="lesson-link link-free">📧 TLDR AI (Free)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson" data-lesson="m8-l3">
+        <div class="lesson-check" onclick="toggleLesson(this)"></div>
+        <div class="lesson-content">
+          <span class="lesson-type type-practice">Practice</span>
+          <div class="lesson-title">🔥 Final Practice: Your AI Toolkit Checklist</div>
+          <div class="lesson-desc">Confirm you have set up all these accounts (all free): ✅ Claude.ai — 3 Projects created ✅ Canva — account + 3 designs done ✅ Framer or Wix — website live ✅ Zapier or Make.com — 2 automations running ✅ Bolt.new — 1 app built ✅ 1 newsletter subscribed. If anything is missing — do it now before closing this page.</div>
+          <div class="lesson-links">
+            <a href="https://claude.ai" target="_blank" class="lesson-link link-tool">🤖 Claude</a>
+            <a href="https://canva.com" target="_blank" class="lesson-link link-tool">🎨 Canva</a>
+            <a href="https://bolt.new" target="_blank" class="lesson-link link-tool">⚡ Bolt.new</a>
+            <a href="https://zapier.com" target="_blank" class="lesson-link link-tool">🔧 Zapier</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-done-wrap">
+        <button class="mark-done-btn not-done" onclick="toggleModuleDone('m8')">Mark Module Complete ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETION -->
+  <div class="completion-banner" id="completion-banner">
+    <div style="font-size:3rem;margin-bottom:12px">🎉</div>
+    <h2>Weekend Bootcamp Complete!</h2>
+    <p>You've gone from zero AI knowledge to building websites, designs, apps, and automations in 2 days.<br>
+    Most people take months. You did it in a weekend.<br><br>
+    <strong style="color:#a0ffa0">What you built this weekend:</strong><br>
+    A real website · Brand designs · A working app · 2 live automations · A personal Claude AI system<br><br>
+    <em style="color:#6b6b8a">Keep applying these tools to Ghaamchhaya and your university work every single day. That's where real mastery comes from.</em></p>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ─── STATE ───
+  const STATE_KEY = 'biplob_ai_course_v1';
+  let state = JSON.parse(localStorage.getItem(STATE_KEY) || '{}');
+
+  const TOTAL_XP = { lesson: 10, module: 50 };
+
+  function saveState() {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  }
+
+  // ─── TOGGLE MODULE OPEN/CLOSE ───
+  function toggleModule(id) {
+    const el = document.querySelector(`[data-module="${id}"]`);
+    el.classList.toggle('open');
+    updateAll();
+  }
+
+  // ─── TOGGLE LESSON DONE ───
+  function toggleLesson(checkEl) {
+    const lessonEl = checkEl.closest('.lesson');
+    const lessonId = lessonEl.dataset.lesson;
+    const isDone = lessonEl.classList.toggle('done');
+    state[lessonId] = isDone;
+    saveState();
+    if (isDone) showToast('+10 XP ⚡ Lesson done!');
+    updateAll();
+  }
+
+  // ─── TOGGLE MODULE DONE ───
+  function toggleModuleDone(moduleId) {
+    const moduleEl = document.querySelector(`[data-module="${moduleId}"]`);
+    const lessons = moduleEl.querySelectorAll('.lesson');
+    const btn = moduleEl.querySelector('.mark-done-btn');
+    const isDone = !moduleEl.classList.contains('completed');
+
+    moduleEl.classList.toggle('completed', isDone);
+    state[moduleId + '_done'] = isDone;
+
+    lessons.forEach(l => {
+      const lid = l.dataset.lesson;
+      state[lid] = isDone;
+      l.classList.toggle('done', isDone);
+    });
+
+    btn.textContent = isDone ? '✅ Completed!' : 'Mark Module Complete ✓';
+    btn.className = 'mark-done-btn ' + (isDone ? 'is-done' : 'not-done');
+
+    saveState();
+    if (isDone) showToast(`+${TOTAL_XP.module} XP 🏆 Module Complete!`);
+    updateAll();
+  }
+
+  // ─── RESTORE STATE ───
+  function restoreState() {
+    document.querySelectorAll('.lesson').forEach(l => {
+      const id = l.dataset.lesson;
+      if (state[id]) l.classList.add('done');
+    });
+    document.querySelectorAll('.module').forEach(m => {
+      const id = m.dataset.module;
+      if (state[id + '_done']) {
+        m.classList.add('completed');
+        const btn = m.querySelector('.mark-done-btn');
+        btn.textContent = '✅ Completed!';
+        btn.className = 'mark-done-btn is-done';
+      }
+    });
+    updateAll();
+  }
+
+  // ─── UPDATE PROGRESS ───
+  function updateAll() {
+    const allLessons = document.querySelectorAll('.lesson');
+    const doneLessons = document.querySelectorAll('.lesson.done');
+    const total = allLessons.length;
+    const done = doneLessons.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById('overall-bar').style.width = pct + '%';
+    document.getElementById('overall-count').textContent = `${done} / ${total} done`;
+
+    let xp = done * TOTAL_XP.lesson;
+    document.querySelectorAll('.module.completed').forEach(() => xp += TOTAL_XP.module);
+    document.getElementById('xp-count').textContent = xp;
+
+    // completion banner
+    if (done === total && total > 0) {
+      document.getElementById('completion-banner').classList.add('show');
+    }
+  }
+
+  // ─── TOAST ───
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ─── INIT ───
+  restoreState();
+
+  // Open first module by default
+  const first = document.querySelector('.module');
+  if (first && !first.classList.contains('open')) {
+    first.classList.add('open');
+  }
+</script>
+</body>
+</html>
